@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭐ Avaliações | WHAITHER Store</title>
+    <link rel="stylesheet" href="avaliacoes.css">
+    <link rel="stylesheet" href="script.js">
+</head>
+<body>
+
+    <header id="topo-site">
+        <div class="logo">WHAITHER</div>
+        <button class="btn-carrinho" onclick="window.location.href='index.html'">
+            ⬅ Voltar para a Loja
+        </button>
+    </header>
+
+    <section class="banner">
+        <h1>⭐ Reviews</h1>
+        <p>Expresse sua opinião na WHAITHER Store.</p>
+    </section>
+
+    <section class="secao-avaliacoes">
+        <div class="painel-avaliacao">
+            <!-- Bloco de Resumo das Estrelas -->
+            <div class="resumo-notas">
+                <div class="nota-grande" id="media-geral">0.0</div>
+                <div class="estrelas-fixas">★★★★★</div>
+                <p id="total-avaliacoes">Baseado em 0 avaliações</p>
+
+                <div class="barras-estrelas">
+                    <div class="linha-barra"><span>5 estrelas</span><div class="fundo-barra"><div id="barra-5" class="preenchimento" style="width: 0%;"></div></div><span id="qtd-5">0</span></div>
+                    <div class="linha-barra"><span>4 estrelas</span><div class="fundo-barra"><div id="barra-4" class="preenchimento" style="width: 0%;"></div></div><span id="qtd-4">0</span></div>
+                    <div class="linha-barra"><span>3 estrelas</span><div class="fundo-barra"><div id="barra-3" class="preenchimento" style="width: 0%;"></div></div><span id="qtd-3">0</span></div>
+                    <div class="linha-barra"><span>2 estrelas</span><div class="fundo-barra"><div id="barra-2" class="preenchimento" style="width: 0%;"></div></div><span id="qtd-2">0</span></div>
+                    <div class="linha-barra"><span>1 estrela</span><div class="fundo-barra"><div id="barra-1" class="preenchimento" style="width: 0%;"></div></div><span id="qtd-1">0</span></div>
+                </div>
+            </div>
+
+            <!-- Formulário com Botões de Estrelas -->
+            <div class="form-avaliacao">
+                <h3>Deixe sua nota:</h3>
+                <div class="estrelas-interativas" id="estrelas-clique">
+                    <button type="button" onclick="selecionarEstrela(1)">★</button>
+                    <button type="button" onclick="selecionarEstrela(2)">★</button>
+                    <button type="button" onclick="selecionarEstrela(3)">★</button>
+                    <button type="button" onclick="selecionarEstrela(4)">★</button>
+                    <button type="button" onclick="selecionarEstrela(5)">★</button>
+                </div>
+                <input type="text" id="nome-avaliador" placeholder="Seu nome (ex: Carlos M.)">
+                <textarea id="comentario-avaliador" rows="3" placeholder="O que achou do atendimento ou dos produtos?"></textarea>
+                <button type="button" class="btn-enviar-avaliacao" onclick="enviarAvaliacao()">Publicar Avaliação</button>
+            </div>
+        </div>
+
+        <!-- Lista de Comentários Publicados -->
+        <div class="lista-comentarios" id="lista-comentarios"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 WHAITHER & Shopping das Bolsas. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

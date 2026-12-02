@@ -1,0 +1,278 @@
+/* ================= BASE DO SITE (TOPO, BANNER E RODAPÉ) ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f5f7;
+    color: #222222;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#topo-site {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.btn-carrinho {
+    background-color: #ffffff;
+    color: #111111;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-carrinho:hover {
+    background-color: #e6e6e6;
+    transform: translateY(-1px);
+}
+
+.banner {
+    background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+    color: #ffffff;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.banner h1 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.banner p {
+    font-size: 1.05rem;
+    color: #cccccc;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+footer {
+    background-color: #111111;
+    color: #aaaaaa;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
+
+/* ================= SISTEMA DE AVALIAÇÕES (ESTILO PRINCIPAL) ================= */
+.secao-avaliacoes {
+    width: 92%;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.painel-avaliacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+.resumo-notas {
+    background-color: #f9f9fb;
+    padding: 25px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.nota-grande {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: #111111;
+    line-height: 1;
+}
+
+.estrelas-fixas {
+    color: #f5b301;
+    font-size: 1.6rem;
+    margin: 5px 0;
+}
+
+.resumo-notas p {
+    color: #666666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.barras-estrelas {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.linha-barra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #444444;
+}
+
+.linha-barra span:first-child {
+    width: 65px;
+}
+
+.fundo-barra {
+    flex-grow: 1;
+    height: 10px;
+    background-color: #e2e4e8;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.preenchimento {
+    height: 100%;
+    background-color: #f5b301;
+    transition: width 0.3s ease;
+}
+
+.form-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-avaliacao h3 {
+    font-size: 1.3rem;
+    color: #111111;
+}
+
+.estrelas-interativas {
+    display: flex;
+    gap: 5px;
+}
+
+.estrelas-interativas button {
+    background: none;
+    border: none;
+    font-size: 2.2rem;
+    color: #cccccc;
+    cursor: pointer;
+    transition: transform 0.15s, color 0.15s;
+}
+
+.estrelas-interativas button:hover,
+.estrelas-interativas button.selecionada {
+    color: #f5b301;
+    transform: scale(1.15);
+}
+
+.form-avaliacao input,
+.form-avaliacao textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.form-avaliacao input:focus,
+.form-avaliacao textarea:focus {
+    outline: none;
+    border-color: #111111;
+}
+
+.form-avaliacao label.opcao-aviso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: #444444;
+    cursor: pointer;
+}
+
+.form-avaliacao label.opcao-aviso input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.btn-enviar-avaliacao {
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-enviar-avaliacao:hover {
+    background-color: #333333;
+}
+
+.lista-comentarios {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: 1px solid #eeeeee;
+    padding-top: 25px;
+}
+
+.comentario-item {
+    background-color: #f9f9fb;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border-left: 4px solid #f5b301;
+}
+
+.comentario-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #111111;
+}
+
+.comentario-estrelas {
+    color: #f5b301;
+    font-size: 1.1rem;
+    margin-left: 8px;
+}
+
+.comentario-item p {
+    color: #444444;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.btn-excluir-avaliacao {
+    background: none;
+    border: none;
+    color: #cc0000;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+}

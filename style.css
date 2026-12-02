@@ -1,0 +1,424 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f4f6;
+    color: #1a1a1a;
+}
+
+header {
+    background-color: #111111;
+    color: #ffffff;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: 0.3s;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.botoes-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-bolsas-topo {
+    background-color: #800040;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-bolsas-topo:hover {
+    background-color: #a30052;
+}
+
+.btn-carrinho {
+    background-color: #ffffff;
+    color: #111111;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.banner {
+    background: linear-gradient(135deg, #111111, #2c2c34);
+    color: #ffffff;
+    text-align: center;
+    padding: 45px 20px;
+    transition: 0.3s;
+}
+
+.banner.modo-bolsas {
+    background: linear-gradient(135deg, #4a0025, #800040);
+}
+
+.banner h1 {
+    font-size: 2.3rem;
+    margin-bottom: 8px;
+}
+
+/* Menu de Abas */
+.menu-categorias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.aba-btn {
+    background-color: #eeeeee;
+    color: #222222;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.aba-btn:hover {
+    background-color: #dcdcdc;
+}
+
+.aba-btn.ativo {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+/* Vitrine */
+.vitrine {
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.produto-card {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.produto-card.escondido {
+    display: none;
+}
+
+.tag {
+    background-color: #222222;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 4px;
+    align-self: flex-start;
+    margin-bottom: 10px;
+}
+
+.tag.tag-bolsa {
+    background-color: #800040;
+}
+
+.produto-card img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.produto-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.preco {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #27ae60;
+    margin: 10px 0;
+}
+
+.produto-card button {
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.card-bolsa button {
+    background-color: #800040;
+}
+
+.card-bolsa button:hover {
+    background-color: #5c002e;
+}
+
+/* Carrinho Lateral */
+.carrinho-lateral {
+    position: fixed;
+    top: 0;
+    right: -350px;
+    width: 320px;
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: -4px 0 15px rgba(0,0,0,0.15);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: 0.3s;
+    z-index: 200;
+}
+
+.carrinho-lateral.aberto {
+    right: 0;
+}
+
+.carrinho-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.fechar {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#lista-itens {
+    list-style: none;
+    flex-grow: 1;
+    overflow-y: auto;
+    margin: 15px 0;
+}
+
+#lista-itens li {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.btn-finalizar {
+    background-color: #25d366;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* ================= ESTILO DAS AVALIAÇÕES ================= */
+.secao-avaliacoes {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    text-align: center;
+}
+
+.secao-avaliacoes h2 {
+    font-size: 1.8rem;
+    margin-bottom: 6px;
+}
+
+.secao-avaliacoes > p {
+    color: #666666;
+    margin-bottom: 30px;
+}
+
+.painel-avaliacao {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 30px;
+}
+
+.resumo-notas {
+    background: #f9f9fb;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.nota-grande {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #111111;
+    line-height: 1;
+}
+
+.estrelas-fixas {
+    color: #f5b301;
+    font-size: 1.5rem;
+    margin: 5px 0;
+}
+
+.barras-estrelas {
+    margin-top: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.linha-barra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+}
+
+.linha-barra span:first-child {
+    width: 65px;
+}
+
+.fundo-barra {
+    flex-grow: 1;
+    height: 10px;
+    background: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.preenchimento {
+    height: 100%;
+    background: #f5b301;
+    transition: width 0.3s;
+}
+
+.form-avaliacao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.estrelas-interativas {
+    display: flex;
+    gap: 5px;
+}
+
+.estrelas-interativas button {
+    background: none;
+    border: none;
+    font-size: 2.2rem;
+    color: #cccccc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.estrelas-interativas button.selecionada {
+    color: #f5b301;
+}
+
+.form-avaliacao input,
+.form-avaliacao textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.btn-enviar-avaliacao {
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-enviar-avaliacao:hover {
+    background-color: #333333;
+}
+
+.lista-comentarios {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+}
+
+.comentario-item {
+    background: #f9f9fb;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #f5b301;
+}
+
+.comentario-topo {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.comentario-estrelas {
+    color: #f5b301;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111111;
+    color: #888888;
+    margin-top: 50px;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
