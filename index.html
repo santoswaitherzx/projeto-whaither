@@ -1,16 +1,18 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🏬 WHAITHER STORE 🏬</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <header id="topo-site">
         <div class="logo" id="logo-site">WHAITHER</div>
-        
+
         <div class="botoes-topo">
             <button id="btn-alternar-loja" class="btn-bolsas-topo" onclick="alternarLoja()">
                 👜 Shopping das Bolsas
@@ -41,107 +43,149 @@
     <main class="vitrine">
 
         <!-- ================= CONTROLES DE TV ================= -->
-        <div class="produto-card" data-categoria="controles-tv">
-            <span class="tag">Controles de TV</span>
-            <img src="C:\Users\Laila\OneDrive\Imagens CW\LG.jpg" alt="Controle Smart TV">
-            <h3>Controle Remoto Universal Smart TV</h3>
-            <p class="preco">R$ 35,00</p>
-            <button onclick="adicionarAoCarrinho('Controle Universal Smart TV', 35.00)">Adicionar ao Carrinho</button>
+        <div class="produto-card" data-categoria="controles-tv" data-arquivo="descricoes/controle-universal.txt">
+            <span class="tag">Controle Compatível LG </span>
+            <img src="C:\Users\Laila\OneDrive\Imagens CW\LG.jpg" alt="Controle Compatível LG "
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Controle Compatível LG </h3>
+            <p class="preco">R$ 29,90</p>
+            <button onclick="adicionarAoCarrinho('Controle Compatível LG ', 29.90)">Adicionar ao Carrinho</button>
         </div>
 
-        <div class="produto-card" data-categoria="controles-tv">
+        <div class="produto-card" data-categoria="controles-tv" data-arquivo="descricoes/controle-samsung-lg.txt">
             <span class="tag">Controles de TV</span>
-            <img src="https://placehold.co/300x300/1a1a1a/ffffff?text=Controle+Samsung+LG" alt="Controle Samsung e LG">
-            <h3>Controle Compatível Samsung / LG 4K</h3>
+            <img src="C:\Users\Laila\OneDrive\Imagens CW\PHILLIPS.jpg" alt="Controle Samsung e LG"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Controle Remoto Universal Smart TV</h3>
             <p class="preco">R$ 39,90</p>
             <button onclick="adicionarAoCarrinho('Controle Samsung / LG 4K', 39.90)">Adicionar ao Carrinho</button>
         </div>
 
         <!-- ================= CONTROLES XBOX 360 E PS2 AO PS4 ================= -->
-        <div class="produto-card" data-categoria="controles-game">
+        <div class="produto-card" data-categoria="controles-game" data-arquivo="descricoes/controle-xbox360.txt">
             <span class="tag">Controles Gamer</span>
-            <img src="https://placehold.co/300x300/0f5132/ffffff?text=Controle+Xbox+360" alt="Controle Xbox 360">
-            <h3>Controle Xbox 360 Com Fio / Sem Fio</h3>
+            <img src="https://placehold.co/300x300/0f5132/ffffff?text=Controle+Xbox+360" alt="Controle Xbox 360"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Controle Xbox 360 Com Fio / Sem Fio</h3>
             <p class="preco">R$ 89,90</p>
             <button onclick="adicionarAoCarrinho('Controle Xbox 360', 89.90)">Adicionar ao Carrinho</button>
         </div>
 
-        <div class="produto-card" data-categoria="controles-game">
+        <div class="produto-card" data-categoria="controles-game" data-arquivo="descricoes/controle-ps2.txt">
             <span class="tag">Controles Gamer</span>
-            <img src="https://placehold.co/300x300/1a1a1a/ffffff?text=Controle+PS2" alt="Controle PS2">
-            <h3>Controle DualShock 2 (PlayStation 2)</h3>
+            <img src="https://placehold.co/300x300/1a1a1a/ffffff?text=Controle+PS2" alt="Controle PS2"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Controle DualShock 2 (PlayStation 2)</h3>
             <p class="preco">R$ 49,90</p>
             <button onclick="adicionarAoCarrinho('Controle PS2 DualShock', 49.90)">Adicionar ao Carrinho</button>
         </div>
 
-        <div class="produto-card" data-categoria="controles-game">
+        <div class="produto-card" data-categoria="controles-game" data-arquivo="descricoes/controle-ps3-ps4.txt">
             <span class="tag">Controles Gamer</span>
-            <img src="https://placehold.co/300x300/084298/ffffff?text=Controle+PS3+e+PS4" alt="Controle PS3 e PS4">
-            <h3>Controle Sem Fio PS3 / PS4 DualShock</h3>
+            <img src="https://placehold.co/300x300/084298/ffffff?text=Controle+PS3+e+PS4" alt="Controle PS3 e PS4"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Controle Sem Fio PS3 / PS4 DualShock</h3>
             <p class="preco">R$ 119,90</p>
             <button onclick="adicionarAoCarrinho('Controle Sem Fio PS3/PS4', 119.90)">Adicionar ao Carrinho</button>
         </div>
 
         <!-- ================= JOGOS XBOX 360 E PS2 AO PS4 ================= -->
-        <div class="produto-card" data-categoria="jogos">
+        <div class="produto-card" data-categoria="jogos" data-arquivo="descricoes/jogos-xbox360.txt">
             <span class="tag">Jogos</span>
-            <img src="https://placehold.co/300x300/0f5132/ffffff?text=Jogos+Xbox+360" alt="Jogos Xbox 360">
-            <h3>Jogos Mídia Física Xbox 360 (Vários Títulos)</h3>
+            <img src="https://placehold.co/300x300/0f5132/ffffff?text=Jogos+Xbox+360" alt="Jogos Xbox 360"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Jogos Mídia Física Xbox 360 (Vários Títulos)</h3>
             <p class="preco">R$ 45,00</p>
             <button onclick="adicionarAoCarrinho('Jogo Xbox 360', 45.00)">Adicionar ao Carrinho</button>
         </div>
 
-        <div class="produto-card" data-categoria="jogos">
+        <div class="produto-card" data-categoria="jogos" data-arquivo="descricoes/jogos-ps2.txt">
             <span class="tag">Jogos</span>
-            <img src="https://placehold.co/300x300/1a1a1a/ffffff?text=Jogos+PS2" alt="Jogos PS2">
-            <h3>Clássicos PlayStation 2 (Ação, Futebol, Corrida)</h3>
+            <img src="https://placehold.co/300x300/1a1a1a/ffffff?text=Jogos+PS2" alt="Jogos PS2"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Clássicos PlayStation 2 (Ação, Futebol, Corrida)</h3>
             <p class="preco">R$ 15,00</p>
             <button onclick="adicionarAoCarrinho('Jogo PS2 Clássico', 15.00)">Adicionar ao Carrinho</button>
         </div>
 
-        <div class="produto-card" data-categoria="jogos">
+        <div class="produto-card" data-categoria="jogos" data-arquivo="descricoes/jogos-ps3-ps4.txt">
             <span class="tag">Jogos</span>
-            <img src="https://placehold.co/300x300/084298/ffffff?text=Jogos+PS3+e+PS4" alt="Jogos PS3 e PS4">
-            <h3>Jogos Originais PS3 e PS4 (Seminovos e Novos)</h3>
+            <img src="https://placehold.co/300x300/084298/ffffff?text=Jogos+PS3+e+PS4" alt="Jogos PS3 e PS4"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Jogos Originais PS3 e PS4 (Seminovos e Novos)</h3>
             <p class="preco">R$ 69,90</p>
             <button onclick="adicionarAoCarrinho('Jogo PS3 / PS4', 69.90)">Adicionar ao Carrinho</button>
         </div>
 
         <!-- ================= BONÉS ================= -->
-        <div class="produto-card" data-categoria="Bonés">
+        <div class="produto-card" data-categoria="Bonés" data-arquivo="descricoes/bones.txt">
             <span class="tag">Bonés</span>
-            <img src="C:\Users\Laila\OneDrive\Imagens CW\Kit Bonés.jpg" alt="Bonés">
-            <h3>Bonés Marcas Inesquecíveis</h3>
+            <img src="C:\Users\Laila\OneDrive\Imagens CW\Kit Bonés.jpg" alt="Bonés"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Bonés Marcas Inesquecíveis</h3>
             <p class="preco">R$ 69,90</p>
             <button onclick="adicionarAoCarrinho('Bonés', 69.90)">Adicionar ao Carrinho</button>
         </div>
 
         <!-- ================= SHOPPING DAS BOLSAS ================= -->
-        <div class="produto-card card-bolsa" data-categoria="bolsas">
+        <div class="produto-card card-bolsa" data-categoria="bolsas" data-arquivo="descricoes/bolsa-tiracolo.txt">
             <span class="tag tag-bolsa">Shopping das Bolsas</span>
-            <img src="https://placehold.co/300x300/800040/ffffff?text=Bolsa+Tiracolo" alt="Bolsa Feminina Tiracolo">
-            <h3>Bolsa Feminina Tiracolo Couro Sintético</h3>
+            <img src="https://placehold.co/300x300/800040/ffffff?text=Bolsa+Tiracolo" alt="Bolsa Feminina Tiracolo"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Bolsa Feminina Tiracolo Couro Sintético</h3>
             <p class="preco">R$ 79,90</p>
-            <button onclick="adicionarAoCarrinho('Shopping das Bolsas - Bolsa Tiracolo', 79.90)">Adicionar ao Carrinho</button>
+            <button onclick="adicionarAoCarrinho('Shopping das Bolsas - Bolsa Tiracolo', 79.90)">Adicionar ao
+                Carrinho</button>
         </div>
 
-        <div class="produto-card card-bolsa" data-categoria="bolsas">
+        <div class="produto-card card-bolsa" data-categoria="bolsas" data-arquivo="descricoes/bolsa-transversal.txt">
             <span class="tag tag-bolsa">Shopping das Bolsas</span>
-            <img src="https://placehold.co/300x300/800040/ffffff?text=Bolsa+Transversal" alt="Bolsa Transversal">
-            <h3>Bolsa Transversal Casual Elegante</h3>
+            <img src="https://placehold.co/300x300/800040/ffffff?text=Bolsa+Transversal" alt="Bolsa Transversal"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Bolsa Transversal Casual Elegante</h3>
             <p class="preco">R$ 94,90</p>
-            <button onclick="adicionarAoCarrinho('Shopping das Bolsas - Bolsa Transversal', 94.90)">Adicionar ao Carrinho</button>
+            <button onclick="adicionarAoCarrinho('Shopping das Bolsas - Bolsa Transversal', 94.90)">Adicionar ao
+                Carrinho</button>
         </div>
 
-        <div class="produto-card card-bolsa" data-categoria="bolsas">
+        <div class="produto-card card-bolsa" data-categoria="bolsas" data-arquivo="descricoes/mochila-feminina.txt">
             <span class="tag tag-bolsa">Shopping das Bolsas</span>
-            <img src="https://placehold.co/300x300/800040/ffffff?text=Mochila+Feminina" alt="Mochila Urbana">
-            <h3>Mochila Feminina Urbana Executiva</h3>
+            <img src="https://placehold.co/300x300/800040/ffffff?text=Mochila+Feminina" alt="Mochila Urbana"
+                onclick="abrirDetalhesProduto(this)">
+            <h3 onclick="abrirDetalhesProduto(this)">Mochila Feminina Urbana Executiva</h3>
             <p class="preco">R$ 115,00</p>
-            <button onclick="adicionarAoCarrinho('Shopping das Bolsas - Mochila Urbana', 115.00)">Adicionar ao Carrinho</button>
+            <button onclick="adicionarAoCarrinho('Shopping das Bolsas - Mochila Urbana', 115.00)">Adicionar ao
+                Carrinho</button>
         </div>
 
     </main>
+
+    <!-- MODAL DE DETALHES DO PRODUTO -->
+    <div id="modal-produto" class="modal-fundo" onclick="fecharModalFora(event)">
+        <div class="modal-caixa">
+            <button type="button" class="btn-fechar-modal" onclick="fecharDetalhesProduto()">✕</button>
+
+            <div class="modal-conteudo">
+                <div class="modal-coluna-img">
+                    <img id="modal-img" src="" alt="Produto">
+                </div>
+                <div class="modal-coluna-info">
+                    <h2 id="modal-titulo">Controle LG</h2>
+                    <p id="modal-preco" class="modal-preco-destaque">R$ 29,90</p>
+                    <div class="modal-divisor"></div>
+                    <h4>Descrição do Produto:
+                        Controle remoto universal compatível com as principais marcas de Smart TV.
+                        Configuração rápida, botões macios e excelente alcance de sinal.</h4>
+                    <p id="modal-descricao" class="modal-texto-desc"></p>
+                    <link rel="stylesheet" href="descricoes.html">
+
+                    <button type="button" id="modal-btn-comprar" class="btn-modal-carrinho">
+                        🛒 Adicionar ao Carrinho
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Aba Lateral do Carrinho -->
     <aside id="aba-carrinho" class="carrinho-lateral">
@@ -162,4 +206,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>

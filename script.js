@@ -68,6 +68,55 @@ function filtrarCategoria(categoria, botaoClicado) {
     });
 }
 
+// ================= MODAL DE DETALHES DO PRODUTO (LENDO ARQUIVO .TXT) =================
+async function abrirDetalhesProduto(elementoClicado) {
+    const card = elementoClicado.closest('.produto-card');
+    if (!card) return;
+
+    const imagem = card.querySelector('img').src;
+    const titulo = card.querySelector('h3').innerText;
+    const precoTexto = card.querySelector('.preco').innerText;
+    const caminhoArquivo = card.getAttribute('data-arquivo');
+
+    const precoNumerico = parseFloat(
+        precoTexto.replace('R$', '').replace(/\./g, '').replace(',', '.').trim()
+    );
+
+    document.getElementById('modal-img').src = imagem;
+    document.getElementById('modal-titulo').innerText = titulo;
+    document.getElementById('modal-preco').innerText = precoTexto;
+    document.getElementById('modal-descricao').innerText = "Carregando descrição...";
+
+    const btnComprarModal = document.getElementById('modal-btn-comprar');
+    btnComprarModal.onclick = function () {
+        adicionarAoCarrinho(titulo, precoNumerico);
+        fecharDetalhesProduto();
+    };
+
+    document.getElementById('modal-produto').classList.add('ativo');
+
+    if (caminhoArquivo) {
+        try {
+            const resposta = await fetch(caminhoArquivo);
+            if (!resposta.ok) throw new Error();
+            const textoArquivo = await resposta.text();
+            document.getElementById('modal-descricao').innerText = textoArquivo;
+        } catch (erro) {
+            document.getElementById('modal-descricao').innerText = "Produto de alta qualidade disponível na WHAITHER Store.";
+        }
+    }
+}
+
+function fecharDetalhesProduto() {
+    document.getElementById('modal-produto').classList.remove('ativo');
+}
+
+function fecharModalFora(event) {
+    if (event.target.id === 'modal-produto') {
+        fecharDetalhesProduto();
+    }
+}
+
 // ================= CARRINHO DE COMPRAS =================
 function alternarCarrinho() {
     const aba = document.getElementById('aba-carrinho');

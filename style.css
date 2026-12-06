@@ -154,11 +154,22 @@ header {
     width: 100%;
     border-radius: 8px;
     margin-bottom: 12px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.produto-card img:hover {
+    transform: scale(1.03);
 }
 
 .produto-card h3 {
     font-size: 1.05rem;
     margin-bottom: 8px;
+    cursor: pointer;
+}
+
+.produto-card h3:hover {
+    text-decoration: underline;
 }
 
 .preco {
@@ -253,44 +264,162 @@ header {
     margin-top: 10px;
 }
 
-/* ================= ESTILO DAS AVALIAÇÕES ================= */
-.secao-avaliacoes {
-    max-width: 1100px;
-    margin: 50px auto;
-    padding: 30px 20px;
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+footer {
     text-align: center;
+    padding: 30px;
+    background: #111111;
+    color: #888888;
+    margin-top: 50px;
 }
 
-.secao-avaliacoes h2 {
-    font-size: 1.8rem;
+/* ================= MODAL DE DETALHES DO PRODUTO ================= */
+.modal-fundo {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.72);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-fundo.ativo {
+    display: flex;
+}
+
+.modal-caixa {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 720px;
+    border-radius: 14px;
+    padding: 28px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: surgirModal 0.2s ease;
+}
+
+@keyframes surgirModal {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.btn-fechar-modal {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: #f0f0f0;
+    border: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333333;
+    transition: 0.2s;
+}
+
+.btn-fechar-modal:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.modal-conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.modal-coluna-img img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 10px;
+    background-color: #f9f9fb;
+    padding: 10px;
+}
+
+.modal-coluna-info h2 {
+    font-size: 1.5rem;
+    color: #111111;
+    margin-bottom: 8px;
+}
+
+.modal-preco-destaque {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #27ae60;
+}
+
+.modal-divisor {
+    height: 1px;
+    background-color: #eeeeee;
+    margin: 15px 0;
+}
+
+.modal-coluna-info h4 {
+    font-size: 0.95rem;
+    color: #555555;
     margin-bottom: 6px;
 }
 
-.secao-avaliacoes > p {
-    color: #666666;
-    margin-bottom: 30px;
+.modal-texto-desc {
+    font-size: 0.95rem;
+    color: #333333;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.btn-modal-carrinho {
+    width: 100%;
+    padding: 14px;
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-modal-carrinho:hover {
+    background-color: #333333;
+}
+
+/* ================= SISTEMA DE AVALIAÇÕES (ESTILO PRINCIPAL) ================= */
+.secao-avaliacoes {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
 }
 
 .painel-avaliacao {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 30px;
-    text-align: left;
-    border-bottom: 1px solid #eeeeee;
-    padding-bottom: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 35px;
+    margin-bottom: 35px;
 }
 
 .resumo-notas {
-    background: #f9f9fb;
-    padding: 20px;
+    background-color: #f9f9fb;
+    padding: 25px;
     border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 .nota-grande {
-    font-size: 3rem;
+    font-size: 3.5rem;
     font-weight: 900;
     color: #111111;
     line-height: 1;
@@ -298,12 +427,17 @@ header {
 
 .estrelas-fixas {
     color: #f5b301;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     margin: 5px 0;
 }
 
+.resumo-notas p {
+    color: #666666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
 .barras-estrelas {
-    margin-top: 15px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -314,6 +448,7 @@ header {
     align-items: center;
     gap: 10px;
     font-size: 0.85rem;
+    color: #444444;
 }
 
 .linha-barra span:first-child {
@@ -323,21 +458,26 @@ header {
 .fundo-barra {
     flex-grow: 1;
     height: 10px;
-    background: #e0e0e0;
-    border-radius: 5px;
+    background-color: #e2e4e8;
+    border-radius: 10px;
     overflow: hidden;
 }
 
 .preenchimento {
     height: 100%;
-    background: #f5b301;
-    transition: width 0.3s;
+    background-color: #f5b301;
+    transition: width 0.3s ease;
 }
 
 .form-avaliacao {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.form-avaliacao h3 {
+    font-size: 1.3rem;
+    color: #111111;
 }
 
 .estrelas-interativas {
@@ -351,11 +491,13 @@ header {
     font-size: 2.2rem;
     color: #cccccc;
     cursor: pointer;
-    transition: 0.2s;
+    transition: transform 0.15s, color 0.15s;
 }
 
+.estrelas-interativas button:hover,
 .estrelas-interativas button.selecionada {
     color: #f5b301;
+    transform: scale(1.15);
 }
 
 .form-avaliacao input,
@@ -363,19 +505,27 @@ header {
     width: 100%;
     padding: 12px;
     border: 1px solid #cccccc;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-family: inherit;
     font-size: 0.95rem;
+}
+
+.form-avaliacao input:focus,
+.form-avaliacao textarea:focus {
+    outline: none;
+    border-color: #111111;
 }
 
 .btn-enviar-avaliacao {
     background-color: #111111;
     color: #ffffff;
     border: none;
-    padding: 13px;
-    border-radius: 6px;
+    padding: 14px;
+    border-radius: 8px;
     font-weight: bold;
-    cursor: pointer;
     font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
 }
 
 .btn-enviar-avaliacao:hover {
@@ -383,16 +533,16 @@ header {
 }
 
 .lista-comentarios {
-    margin-top: 25px;
     display: flex;
     flex-direction: column;
     gap: 15px;
-    text-align: left;
+    border-top: 1px solid #eeeeee;
+    padding-top: 25px;
 }
 
 .comentario-item {
-    background: #f9f9fb;
-    padding: 15px;
+    background-color: #f9f9fb;
+    padding: 16px 20px;
     border-radius: 8px;
     border-left: 4px solid #f5b301;
 }
@@ -400,25 +550,39 @@ header {
 .comentario-topo {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 5px;
+    align-items: center;
+    margin-bottom: 6px;
     font-weight: bold;
+    color: #111111;
 }
 
 .comentario-estrelas {
     color: #f5b301;
+    font-size: 1.1rem;
+    margin-left: 8px;
 }
 
-footer {
-    text-align: center;
-    padding: 30px;
-    background: #111111;
-    color: #888888;
-    margin-top: 50px;
+.comentario-item p {
+    color: #444444;
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
 
-@media (max-width: 600px) {
+.btn-excluir-avaliacao {
+    background: none;
+    border: none;
+    color: #cc0000;
+    font-size: 0.85rem;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+@media (max-width: 650px) {
     header {
         flex-direction: column;
         gap: 12px;
+    }
+    .modal-conteudo {
+        grid-template-columns: 1fr;
     }
 }
