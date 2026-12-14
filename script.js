@@ -1,6 +1,20 @@
 let carrinho = [];
 let modoBolsasAtivo = false;
 
+// ================= TELA DE BOAS-VINDAS =================
+function fecharBoasVindas() {
+    const popup = document.getElementById('popup-boas-vindas');
+    if (popup) {
+        popup.classList.remove('ativo');
+    }
+}
+
+function fecharBoasVindasFora(event) {
+    if (event.target.id === 'popup-boas-vindas') {
+        fecharBoasVindas();
+    }
+}
+
 // ================= ALTERNAR LOJA (WHAITHER / SHOPPING DAS BOLSAS) =================
 function alternarLoja() {
     const topoSite = document.getElementById('topo-site');
@@ -61,6 +75,84 @@ function filtrarCategoria(categoria, botaoClicado) {
     cards.forEach(card => {
         const categoriaCard = card.getAttribute('data-categoria');
         if (categoria === 'todos' || categoriaCard === categoria) {
+            card.classList.remove('escondido');
+        } else {
+            card.classList.add('escondido');
+        }
+    });
+}
+// ================= ALTERNAR LOJA (WHAITHER / SHOPPING DAS BOLSAS) =================
+function alternarLoja() {
+    const topoSite = document.getElementById('topo-site');
+    const logoSite = document.getElementById('logo-site');
+    const btnAlternar = document.getElementById('btn-alternar-loja');
+    const menuCategorias = document.getElementById('menu-categorias');
+    const menuBolsas = document.getElementById('menu-categorias-bolsas');
+    const banner = document.querySelector('.banner');
+    const tituloBanner = document.getElementById('titulo-banner');
+    const subtituloBanner = document.getElementById('subtitulo-banner');
+    const cards = document.querySelectorAll('.produto-card');
+
+    modoBolsasAtivo = !modoBolsasAtivo;
+
+    if (modoBolsasAtivo) {
+        topoSite.style.backgroundColor = '#800040';
+        logoSite.innerText = '👜 SHOPPING DAS BOLSAS';
+        btnAlternar.innerText = '⬅ Voltar para WHAITHER';
+        btnAlternar.style.backgroundColor = '#111111';
+        
+        banner.classList.add('modo-bolsas');
+        tituloBanner.innerText = '👜 Shopping das Bolsas';
+        subtituloBanner.innerText = 'Estilo, elegância e modelos exclusivos.';
+        
+        menuCategorias.style.display = 'none';
+        menuBolsas.style.display = 'flex';
+
+        // Reseta aba ativa das bolsas para "Todas as Bolsas"
+        const botoesBolsas = menuBolsas.querySelectorAll('.aba-btn');
+        botoesBolsas.forEach(btn => btn.classList.remove('ativo'));
+        botoesBolsas[0].classList.add('ativo');
+
+        cards.forEach(card => {
+            if (card.getAttribute('data-categoria') === 'bolsas') {
+                card.classList.remove('escondido');
+            } else {
+                card.classList.add('escondido');
+            }
+        });
+    } else {
+        topoSite.style.backgroundColor = '#111111';
+        logoSite.innerText = 'WHAITHER';
+        btnAlternar.innerText = '👜 Shopping das Bolsas';
+        btnAlternar.style.backgroundColor = '#800040';
+
+        banner.classList.remove('modo-bolsas');
+        tituloBanner.innerText = 'WHAITHER Store';
+        subtituloBanner.innerText = 'Tudo que você precisa.';
+        
+        menuCategorias.style.display = 'flex';
+        menuBolsas.style.display = 'none';
+
+        const botoes = menuCategorias.querySelectorAll('.aba-btn');
+        botoes.forEach(btn => btn.classList.remove('ativo'));
+        botoes[0].classList.add('ativo');
+
+        cards.forEach(card => card.classList.remove('escondido'));
+    }
+}
+
+// ================= FILTRO EXCLUSIVO DAS BOLSAS =================
+function filtrarBolsas(subcategoria, botaoClicado) {
+    const botoes = document.querySelectorAll('#menu-categorias-bolsas .aba-btn');
+    botoes.forEach(btn => btn.classList.remove('ativo'));
+    botaoClicado.classList.add('ativo');
+
+    const cards = document.querySelectorAll('.produto-card');
+    cards.forEach(card => {
+        const ehBolsa = card.getAttribute('data-categoria') === 'bolsas';
+        const subCard = card.getAttribute('data-subcategoria');
+
+        if (ehBolsa && (subcategoria === 'todos' || subCard === subcategoria)) {
             card.classList.remove('escondido');
         } else {
             card.classList.add('escondido');
